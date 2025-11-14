@@ -1,0 +1,43 @@
+前端 APP
+ # iOS, Android - React Naitve Expo
+ # 狀況管理 - Redux
+ # 第三方登入 - Firebase (google login)
+ # SMS - Firebase
+
+
+
+
+後端 API
+ # 部署 - Vercel (dev) --> AWS Lambda (@fastify/aws-lambda 或 Go) (prod) --> AWS EC2 (高流量)
+ # 框架 - NodeJS Fastify --> Go Fiber (後期)
+ # DB connect - Prisma
+ # Redis - Upstash Redis --> AWS ElastiCach
+    >> Vercel KV: Vercel官方 深度集成, 適合簡單鍵值存儲, 延時 1-10ms(部署在Vercel), 超過免費額度後費用極高昂
+    >> Upstash Redis: 專為serverless而設, 自動化, 適合雜數據結構, 延時 2-15ms(部署在Vercel), 高用量時較貴
+    >> AWS ElastiCache: 需要人工設置及維護成本, 延時 5-50ms(部署在Vercel), 低用量時較貴
+
+
+其他
+ # DB - Neon PostgreSQL
+ # 圖片庫 - CloudFlare R2
+
+
+
+
+
+考量:
+1. 上線前 - 開發速度快,易維護
+2. 上線後 - 用戶體驗,服務穩定
+3. 流量多 - 成本控制
+
+
+gitlab - @g kv0802
+neon - @g kv0930
+
+
+
+
+----------------
+
+https://opennext.js.org/
+用SST部署NEXTJS到AWS

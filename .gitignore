@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+
+# SAM build artifacts (temporary files copied to root)
+lambda.js
+app.js
+config/
+routes/
+services/
+utils/
+repositories/

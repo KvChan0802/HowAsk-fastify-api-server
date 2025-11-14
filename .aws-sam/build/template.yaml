@@ -1,0 +1,31 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: My Fastify API on AWS Lambda
+Globals:
+  Function:
+    Timeout: 30
+Resources:
+  MyFastifyApi:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: MyFastifyApi
+      Handler: lambda.handler
+      Runtime: nodejs22.x
+      Environment:
+        Variables:
+          UPSTASH_REDIS_REST_URL: https://secure-donkey-10010.upstash.io
+          UPSTASH_REDIS_REST_TOKEN: '222'
+          NODE_ENV: development
+      Events:
+        RootPath:
+          Type: Api
+          Properties:
+            Path: /
+            Method: ANY
+        CatchAll:
+          Type: Api
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
+    Metadata:
+      SamResourceId: MyFastifyApi

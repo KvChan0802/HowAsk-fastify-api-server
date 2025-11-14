@@ -1,0 +1,35 @@
+#  AWS SAM 模板 template.yaml
+
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: My Fastify API on AWS Lambda
+
+Globals:
+  Function:
+    Timeout: 30 # Lambda 執行超時時間（秒），Fastify 啟動可能需要一點時間
+
+Resources:
+  MyFastifyApi:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: . # SAM 會從當前目錄打包程式碼
+      Handler: lambda.handler # 指向編譯後的 lambda.js 中的 handler 匯出
+      Runtime: nodejs22.x # 使用最新的 Node.js LTS 版本
+      Environment: # .env (AWS SAM 本地測試不會自動讀取系統環境變數或 .env)
+        Variables:
+          UPSTASH_REDIS_REST_URL: "https://secure-donkey-10010.upstash.io"
+          UPSTASH_REDIS_REST_TOKEN: "222"
+          NODE_ENV: "development"
+      Events:
+        # 處理根路徑
+        RootPath:
+          Type: Api
+          Properties:
+            Path: /
+            Method: ANY
+        # 處理所有其他路徑（包括 /api/* 等）
+        CatchAll:
+          Type: Api
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
